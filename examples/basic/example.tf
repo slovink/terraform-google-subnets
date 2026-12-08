@@ -21,7 +21,7 @@ module "vpc" {
 module "subnet" {
   source        = "../.."
   name          = "application"
-  environment   = "testing"
+  environment   = var.name
   subnet_names  = ["subnet-a", "subnet-b"]
   region        = "asia-northeast1"
   network       = module.vpc.vpc_id
