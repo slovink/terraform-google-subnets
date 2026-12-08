@@ -1,5 +1,5 @@
 
-@Library('slovink-terratest@v1') _
+@Library('slovink-terratest@v2') _
 
 terratestPipeline(
     testProject               : 'pinnacles-data-center',
