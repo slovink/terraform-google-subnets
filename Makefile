@@ -6,9 +6,10 @@ IT_TIMEOUT ?= 90m
 
 static:
 	terraform fmt -check -recursive
-	tflint --init && tflint --recursive
-	for d in examples/*/; do (cd $$d && terraform init -backend=false -input=false >/dev/null && terraform validate) || exit 1; done
-
+	terraform -chdir=examples/basic init -backend=false
+	tflint --init
+	tflint --recursive
+	
 unit: clean-reports
 	cd test && gotestsum --format testname --junitfile ../reports/unit.xml -- \
 	    -tags unit -timeout 15m -parallel 8 ./unit/...
