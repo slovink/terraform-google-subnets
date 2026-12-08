@@ -4,8 +4,8 @@
 terratestPipeline(
     testProject               : 'pinnacles-data-center',
 
-    unitCredentialsId         : 'gcp-terratest-readonly',
-    integrationCredentialsId  : 'gcp-terratest-int',
+    unitCredentialsId         : 'gcp-platform-ops',
+    integrationCredentialsId  : 'gcp-platform-ops',
 
     integrationTimeoutMin     : 90,
     lockLabel                 : 'gcp-terratest-slot',
